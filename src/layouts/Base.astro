@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import { nav, contactEmail, tagline, type PageKey } from '../site';
+
+interface Props {
+  page: PageKey;
+  title: string;
+  description: string;
+}
+
+const { page, title, description } = Astro.props;
+const current = (key: PageKey) => (key === page ? 'page' : undefined);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#08090E">
+<link rel="canonical" href={canonical}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Romety">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={new URL('/apple-touch-icon.png', Astro.site)}>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Nunito:wght@800&display=swap">
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Romety, naar de startpagina"><Logo id="header" /></a>
+    <nav class="pill-nav" aria-label="Hoofdmenu">
+      {nav.map((n) => <a href={n.href} aria-current={current(n.key)}>{n.label}</a>)}
+    </nav>
+  </div>
+</header>
+<main id="inhoud">
+  <slot />
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <Logo id="footer" />
+      <p>{tagline}</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h2>Informatie</h2>
+        <ul>
+          <li><a href="/privacy">Privacyverklaring</a></li>
+          <li><a href="/voorwaarden">Algemene voorwaarden</a></li>
+          <li><a href="/kinderveiligheid">Kinderveiligheid</a></li>
+          <li><a href="/account-verwijderen">Account verwijderen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
+          <li>Utrecht, Nederland</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer-bottom"><p>© {new Date().getFullYear()} Romety</p></div>
+  </div>
+</footer>
+<nav class="bottom-nav" aria-label="Menu">
+  <ul>
+    {nav.map((n) => <li><a href={n.href} aria-current={current(n.key)}><Icon name={n.icon} />{n.short}</a></li>)}
+  </ul>
+</nav>
+</body>
+</html>

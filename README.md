@@ -1,28 +1,38 @@
 # Romety website
 
-Openbare informatiepagina's van de app Romety. Dit project staat los van de app-code.
-Het zijn gewone HTML-pagina's; er is geen build-stap nodig.
+Openbare website van de app Romety (romety.eu), gebouwd met [Astro](https://astro.build). De stijl komt rechtstreeks uit de app (`Romety-supabase`): het logo, de kleuren, de glas-header, de kaarten en de zwevende navigatiebalk.
+
+## Werken aan de site
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # statische site in dist/
+```
+
+Vercel bouwt de site automatisch (`vercel.json`). Pagina's worden als `/privacy.html` gebouwd en door Vercel als `/privacy` geserveerd. De app linkt naar `https://romety.eu/privacy` en `https://romety.eu/voorwaarden` (`src/lib/legalLinks.js` in de app).
 
 ## Pagina's
 
-| Nederlands | Engels |
+| Adres | Bestand |
 |---|---|
-| `/privacy` | `/en/privacy` |
-| `/voorwaarden` | `/en/terms` |
-| `/account-verwijderen` | `/en/delete-account` |
-| `/kinderveiligheid` | `/en/child-safety` |
+| `/` | `src/pages/index.astro` |
+| `/privacy` | `src/pages/privacy.astro` + `src/content/privacyverklaring.md` |
+| `/voorwaarden` | `src/pages/voorwaarden.astro` + `src/content/algemene-voorwaarden.md` |
+| `/kinderveiligheid` | `src/pages/kinderveiligheid.astro` |
+| `/account-verwijderen` | `src/pages/account-verwijderen.astro` |
 
-## Nog invullen voordat dit online gaat
+## Juridische teksten
 
-Zoek in alle bestanden op `[[` en vervang:
+`src/content/*.md` zijn kopieën van `Romety-supabase/docs/juridisch/`. Pas je daar iets aan, kopieer het bestand dan opnieuw hierheen. De titel en versieregel bovenaan gaan automatisch naar de paginakop, en de inhoudsopgave wordt gemaakt uit de `##`-koppen.
 
-| Invulveld | Betekenis |
-|---|---|
-| `[[NAAM]]` | Je naam of bedrijfsnaam |
-| `[[ADRES]]` | Adres en plaats (bij een bedrijf ook het KvK-nummer) |
-| `[[EMAIL]]` | E-mailadres voor vragen en verwijderverzoeken |
-| `[[KV_NAAM]]` | Naam van de contactpersoon voor kinderveiligheid |
-| `[[KV_EMAIL]]` | E-mailadres van die contactpersoon |
-| `[[BEWAARTERMIJN]]` | Hoe lang meldingen en de ban-lijst bewaard blijven, bijvoorbeeld "maximaal 2 jaar" |
+Nog niet ingevulde stukken zoals `[KVK-NUMMER]`, `[DATUM]`, `[AANTAL]` en `[REGIO, ...]` worden op de site geel gemarkeerd. Vul ze in de app-teksten in voordat de site live gaat.
 
-De teksten zijn concepten. Laat ze nakijken door een jurist voordat de app live gaat.
+## Opbouw
+
+- `src/layouts/Base.astro`: header, navigatie (glazen pil op desktop, zwevende balk onderaan op mobiel) en voet.
+- `src/layouts/Doc.astro`: opmaak van de informatiepagina's.
+- `src/components/Logo.astro`: het logo uit de app (`RometyLogo.jsx`).
+- `src/components/Icon.astro`: Lucide-iconen, dezelfde set als de app.
+- `src/styles/global.css`: huisstijl.
+- `src/site.ts`: menu, contactadres en slogan.

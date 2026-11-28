@@ -1,0 +1,89 @@
+---
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+import type { PageKey } from '../site';
+
+interface Props {
+  page: PageKey;
+  title: string;
+  description: string;
+  /** Klein label boven de titel */
+  eyebrow: string;
+  lead: string;
+  /** Wordt gebruikt als de tekst zelf geen versieregel heeft */
+  updated?: string;
+}
+
+const { eyebrow, lead, updated, ...base } = Astro.props;
+
+let body = await Astro.slots.render('default');
+
+// Teksten uit de app (docs/juridisch) beginnen met een # titel en een cursieve versieregel.
+// Die gaan naar de paginakop; de rest is de inhoud.
+let version: string | undefined;
+body = body.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*(<p><em>([\s\S]*?)<\/em><\/p>)?/, (_m, _p, v) => {
+  version = v;
+  return '';
+});
+// Nog niet ingevulde stukken, zoals [KVK-NUMMER], vallen op zodat ze niet vergeten worden.
+body = body.replace(/\[([A-Z]{3,}[^\]<]*)\]/g, '<mark class="todo">$1</mark>');
+
+const toc = [...body.matchAll(/<h2[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(([, id, html]) => ({
+  id,
+  label: html.replace(/<[^>]+>/g, ''),
+}));
+const metaLine = version ?? (updated ? `Laatst bijgewerkt: ${updated}` : undefined);
+---
+<Base {...base} title={`${base.title} · Romety`}>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow grad-text">{eyebrow}</p>
+      <h1>{base.title}</h1>
+      <p class="lead">{lead}</p>
+      <div class="meta">
+        {metaLine && <span class="chip" set:html={metaLine.replace(/\[([A-Z]{3,}[^\]]*)\]/g, '<mark class="todo">$1</mark>')} />}
+        <a class="chip" href="mailto:support@romety.com" style="text-decoration:none"><Icon name="mail" size={16} />support@romety.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap doc-layout">
+    {toc.length > 0 && (
+      <nav class="toc" aria-label="Op deze pagina">
+        <p class="toc-title">Op deze pagina</p>
+        <ol>{toc.map((i) => <li><a href={`#${i.id}`} set:html={i.label} /></li>)}</ol>
+      </nav>
+    )}
+    <article class="doc">
+      {toc.length > 0 && (
+        <details class="toc-mobile">
+          <summary>Op deze pagina</summary>
+          <ol>{toc.map((i) => <li><a href={`#${i.id}`} set:html={i.label} /></li>)}</ol>
+        </details>
+      )}
+      <Fragment set:html={body} />
+    </article>
+  </div>
+</Base>
+
+<script>
+  // Markeer in de inhoudsopgave welk onderdeel nu in beeld is.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [a.hash.slice(1), a]),
+  );
+  if (links.size && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.classList.remove('active'));
+          links.get(e.target.id)?.classList.add('active');
+        }
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    links.forEach((_a, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+</script>
