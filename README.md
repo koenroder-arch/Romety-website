@@ -19,7 +19,7 @@ Vercel bouwt de site automatisch (`vercel.json`). Pagina's worden als `/privacy.
 | `/` | `src/pages/index.astro` |
 | `/privacy` | `src/pages/privacy.astro` + `src/content/privacyverklaring.md` |
 | `/voorwaarden` | `src/pages/voorwaarden.astro` + `src/content/algemene-voorwaarden.md` |
-| `/kinderveiligheid` | `src/pages/kinderveiligheid.astro` |
+| `/veiligheid` (oud adres `/kinderveiligheid` stuurt door) | `src/pages/veiligheid.astro` |
 | `/account-verwijderen` | `src/pages/account-verwijderen.astro` |
 
 ## Juridische teksten

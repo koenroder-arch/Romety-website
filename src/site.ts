@@ -10,6 +10,6 @@ export const nav: { key: PageKey; href: string; label: string; short: string; ic
   { key: 'home', href: '/', label: 'Home', short: 'Home', icon: 'home' },
   { key: 'privacy', href: '/privacy', label: 'Privacy', short: 'Privacy', icon: 'lock' },
   { key: 'terms', href: '/voorwaarden', label: 'Voorwaarden', short: 'Voorwaarden', icon: 'file' },
-  { key: 'child', href: '/kinderveiligheid', label: 'Veiligheid', short: 'Veiligheid', icon: 'shield' },
+  { key: 'child', href: '/veiligheid', label: 'Veiligheid', short: 'Veiligheid', icon: 'shield' },
   { key: 'delete', href: '/account-verwijderen', label: 'Account', short: 'Account', icon: 'trash' },
 ];
