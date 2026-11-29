@@ -3,11 +3,47 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 
-const steps: { icon: IconName; color: string; title: string; text: string }[] = [
-  { icon: 'map-pin', color: '#FF4B72', title: 'Kies je plek', text: 'Geef aan waar je vanavond naartoe gaat, of check in bij de uitgaansgelegenheid waar je bent.' },
-  { icon: 'users', color: '#F445A3', title: 'Zie wie er ook is', text: 'Bekijk wie er op dezelfde plek is of komt. Je exacte locatie ziet niemand.' },
-  { icon: 'heart', color: '#EA3FD3', title: 'Like en match', text: 'Vind je iemand leuk? Geef een like. Is het wederzijds, dan is het een match.' },
-  { icon: 'camera', color: '#FF765A', title: 'Chat en stuur hints', text: 'Chat met je matches en stuur een hint: een foto of video met tekst en stickers.' },
+// Echte screenshots uit de app (public/screens/), met het verhaal van een avondje uit.
+const story: { img: string; alt: string; color: string; icon: IconName; kicker: string; title: string; text: string[]; tags: string[] }[] = [
+  {
+    img: '/screens/home.webp',
+    alt: 'Het Home-scherm van Romety met je aantal matches, supermatches en matches op locatie, en knoppen voor ontvangen likes, supermatches, hints, chat, VIP-kortingen en story\'s.',
+    color: '#FF4B72',
+    icon: 'home',
+    kicker: '20:30 · Thuis',
+    title: 'Je avond begint op je Home-scherm',
+    text: [
+      'Je vrienden appen dat ze vanavond de stad in gaan. Jij opent Romety en ziet meteen hoe je avond ervoor staat: hoeveel matches je hebt, je supermatches en hoeveel matches er al op je locatie zijn.',
+      'Benieuwd wie jou leuk vindt? Tik op Ontvangen likes. Er staat een hint voor je klaar, je chats wachten, en bij je venue liggen VIP-kortingen klaar.',
+    ],
+    tags: ['Ontvangen likes', 'Supermatches', 'Hints', 'VIP-kortingen'],
+  },
+  {
+    img: '/screens/hotspots.webp',
+    alt: 'Het scherm Verken Hotspots & Matches met de uitgaansplek waar je naartoe gaat, de beste locaties van vanavond en hoeveel mensen ernaartoe gaan.',
+    color: '#F445A3',
+    icon: 'map-pin',
+    kicker: '22:00 · Onderweg',
+    title: 'Zie waar het vanavond te doen is',
+    text: [
+      'Waar gaan jullie heen? Op de kaart zie je de beste locaties van vanavond en hoeveel mensen er al naartoe gaan.',
+      'Kies je plek en Romety laat zien waar de meeste matches voor jou zijn. Zo weet je al voordat je de deur uitgaat waar het gezellig wordt.',
+    ],
+    tags: ['Beste locaties vanavond', 'Wie gaat waarheen', 'Jouw beste locatie'],
+  },
+  {
+    img: '/screens/matches.webp',
+    alt: 'Het Matches-scherm van een uitgaansplek met een profiel, leeftijd, lengte, interesses en de knoppen Like en Hint.',
+    color: '#EA3FD3',
+    icon: 'heart',
+    kicker: '23:15 · Op de dansvloer',
+    title: 'Ontmoet wie er ook is',
+    text: [
+      'Je bent binnen. Romety laat je zien wie er nog meer is, met hun leeftijd en interesses. Je ziet meteen met wie je iets gemeen hebt.',
+      'Leuk? Geef een like. Durf je meer, stuur dan een hint en laat merken dat je er bent. Wie weet staan jullie straks samen aan de bar.',
+    ],
+    tags: ['Matches op je locatie', 'Like', 'Hint'],
+  },
 ];
 
 const facts: { icon: IconName; color: string; title: string; text: string }[] = [
@@ -37,68 +73,15 @@ const info: { href: string; icon: IconName; color: string; title: string; text: 
         <h1>Vind je match <span class="grad-text">vanavond</span></h1>
         <p class="hero-lead">Laat zien waar je uitgaat, zie wie er ook is en match met mensen op dezelfde plek. Van check-in tot eerste gesprek, in één app.</p>
         <div class="hero-actions">
-          <a class="button" href="#zo-werkt-het">Zo werkt het <Icon name="chevron-right" size={18} /></a>
+          <a class="button" href="#zo-werkt-het">Bekijk de app <Icon name="chevron-right" size={18} /></a>
           <a class="button button-glass" href="#veiligheid">Veiligheid</a>
         </div>
         <p class="hero-note">Romety is gratis.</p>
       </div>
 
-      <div class="phone-stage" aria-hidden="true">
+      <div class="phone-stage">
         <div class="phone">
-          <div class="screen">
-            <div class="screen-status"><span>22:41</span><span class="notch"></span><span>5G</span></div>
-            <div class="screen-head">
-              <Logo id="phone" class="logo" />
-              <span class="screen-bell"><Icon name="bell" size={15} /></span>
-            </div>
-            <div class="screen-body">
-              <div>
-                <div class="screen-title">Vind je match vanavond</div>
-                <div class="screen-sub"><span style="display:inline-flex;align-items:center;gap:6px"><span class="live-dot"></span>Live check-in actief</span></div>
-              </div>
-              <div class="mini-grid">
-                <div class="card" style="--c:#FF4B72"><div class="card-inner">
-                  <div class="card-top"><span class="icon-box"><Icon name="users" /></span><span class="badge-count">12</span></div>
-                  <h3>Wie is er?</h3><p>Op dezelfde plek</p>
-                  <Icon name="users" class="mark" />
-                </div></div>
-                <div class="card" style="--c:#F445A3"><div class="card-inner">
-                  <div class="card-top"><span class="icon-box"><Icon name="camera" /></span><span class="badge-count">3</span></div>
-                  <h3>Hints</h3><p>Nieuwe hints</p>
-                  <Icon name="camera" class="mark" />
-                </div></div>
-                <div class="card" style="--c:#EA3FD3"><div class="card-inner">
-                  <div class="card-top"><span class="icon-box"><Icon name="heart" /></span></div>
-                  <h3>Matches</h3><p>Matches vandaag</p>
-                  <Icon name="heart" class="mark" />
-                </div></div>
-                <div class="card" style="--c:#FF765A"><div class="card-inner">
-                  <div class="card-top"><span class="icon-box"><Icon name="map-pin" /></span></div>
-                  <h3>Check in</h3><p>Waar ga je heen?</p>
-                  <Icon name="map-pin" class="mark" />
-                </div></div>
-              </div>
-              <div class="venues">
-                <div class="venues-title">Beste locaties vanavond <Icon name="chevron-right" size={14} /></div>
-                <div class="venue">
-                  <span class="venue-ava" style="background:linear-gradient(135deg,#FF4B72,#EA3FD3)"><Icon name="sparkles" size={15} /></span>
-                  <div><b>Club in het centrum</b><span>350 m · 24 gaan</span></div>
-                  <span class="going"><i style="background:#FF7597"></i><i style="background:#C084FC"></i><i style="background:#FDA4AF"></i></span>
-                </div>
-                <div class="venue">
-                  <span class="venue-ava" style="background:linear-gradient(135deg,#FF765A,#F445A3)"><Icon name="map-pin" size={15} /></span>
-                  <div><b>Café aan de gracht</b><span>800 m · 9 gaan</span></div>
-                  <span class="going"><i style="background:#F9A8D4"></i><i style="background:#FB7185"></i></span>
-                </div>
-              </div>
-            </div>
-            <div class="screen-nav">
-              <span class="on"><Icon name="home" /></span>
-              <span><Icon name="camera" /></span>
-              <span><Icon name="message" /></span>
-              <span><Icon name="users" /></span>
-            </div>
-          </div>
+          <img class="screen" src="/screens/home.webp" width="924" height="2000" alt="Het Home-scherm van de Romety-app." fetchpriority="high">
         </div>
       </div>
     </div>
@@ -106,19 +89,24 @@ const info: { href: string; icon: IconName; color: string; title: string; text: 
 
   <section class="section" id="zo-werkt-het">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow grad-text">Zo werkt het</p>
-        <h2>Van uitgaansplek tot eerste gesprek</h2>
-        <p>Romety draait om de plek waar je vanavond bent. Zo werkt het, in vier stappen.</p>
+      <div class="section-head story-head">
+        <p class="eyebrow grad-text">Een kijkje in de app</p>
+        <h2>Zo ziet een avondje uit met Romety eruit</h2>
+        <p>Geen eindeloos swipen op de bank. Romety draait om de plek waar je vanavond echt bent. Loop mee door een zaterdagavond.</p>
       </div>
-      <ol class="grid-4">
-        {steps.map((s, i) => (
-          <li class="card" style={`--c:${s.color}`}>
-            <div class="card-inner">
-              <div class="card-top"><span class="icon-box"><Icon name={s.icon} /></span><span class="step-no">0{i + 1}</span></div>
+      <ol class="story">
+        {story.map((s, i) => (
+          <li class="story-row" style={`--c:${s.color}`}>
+            <div class="story-media">
+              <div class="phone">
+                <img class="screen" src={s.img} width="924" height="2000" alt={s.alt} loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="story-copy">
+              <div class="story-kicker"><span class="icon-box"><Icon name={s.icon} size={20} /></span><span>{s.kicker}</span><span class="step-no">0{i + 1}</span></div>
               <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <Icon name={s.icon} class="mark" />
+              {s.text.map((p) => <p>{p}</p>)}
+              <ul class="story-tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
             </div>
           </li>
         ))}
