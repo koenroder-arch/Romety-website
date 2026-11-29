@@ -4,13 +4,12 @@ import Icon, { type IconName } from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 
 // Echte screenshots uit de app (public/screens/), met het verhaal van een avondje uit.
-const story: { img: string; alt: string; color: string; icon: IconName; kicker: string; title: string; text: string[]; tags: string[] }[] = [
+const story: { img: string; alt: string; color: string; icon: IconName; title: string; text: string[]; tags: string[] }[] = [
   {
     img: '/screens/home.webp',
     alt: 'Het Home-scherm van Romety met je aantal matches, supermatches en matches op locatie, en knoppen voor ontvangen likes, supermatches, hints, chat, VIP-kortingen en story\'s.',
     color: '#FF4B72',
     icon: 'home',
-    kicker: '20:30 · Thuis',
     title: 'Je avond begint op je Home-scherm',
     text: [
       'Je vrienden appen dat ze vanavond de stad in gaan. Jij opent Romety en ziet meteen hoe je avond ervoor staat: hoeveel matches je hebt, je supermatches en hoeveel matches er al op je locatie zijn.',
@@ -23,7 +22,6 @@ const story: { img: string; alt: string; color: string; icon: IconName; kicker: 
     alt: 'Het scherm Verken Hotspots & Matches met de uitgaansplek waar je naartoe gaat, de beste locaties van vanavond en hoeveel mensen ernaartoe gaan.',
     color: '#F445A3',
     icon: 'map-pin',
-    kicker: '22:00 · Onderweg',
     title: 'Zie waar het vanavond te doen is',
     text: [
       'Waar gaan jullie heen? Op de kaart zie je de beste locaties van vanavond en hoeveel mensen er al naartoe gaan.',
@@ -36,7 +34,6 @@ const story: { img: string; alt: string; color: string; icon: IconName; kicker: 
     alt: 'Het Matches-scherm van een uitgaansplek met een profiel, leeftijd, lengte, interesses en de knoppen Like en Hint.',
     color: '#EA3FD3',
     icon: 'heart',
-    kicker: '23:15 · Op de dansvloer',
     title: 'Ontmoet wie er ook is',
     text: [
       'Je bent binnen. Romety laat je zien wie er nog meer is, met hun leeftijd en interesses. Je ziet meteen met wie je iets gemeen hebt.',
@@ -49,7 +46,7 @@ const story: { img: string; alt: string; color: string; icon: IconName; kicker: 
 const facts: { icon: IconName; color: string; title: string; text: string }[] = [
   { icon: 'shield', color: '#FF4B72', title: 'Alleen 18+', text: 'Romety is alleen voor volwassenen.' },
   { icon: 'mail', color: '#F445A3', title: 'Geen wachtwoord', text: 'Je logt in met een eenmalige code per e-mail.' },
-  { icon: 'eye-off', color: '#EA3FD3', title: 'Geen reclame of tracking', text: 'We verkopen je gegevens niet en delen ze niet met adverteerders.' },
+  { icon: 'eye-off', color: '#EA3FD3', title: 'Geen reclame', text: 'We verkopen je gegevens niet en delen ze niet met adverteerders.' },
   { icon: 'flag', color: '#FF765A', title: 'Blokkeren en melden', text: 'Geblokkeerde gebruikers kunnen je niet meer zien of bereiken.' },
 ];
 
@@ -102,7 +99,7 @@ const info: { href: string; icon: IconName; color: string; title: string; text: 
               </div>
             </div>
             <div class="story-copy">
-              <div class="story-kicker"><span class="icon-box"><Icon name={s.icon} size={20} /></span><span>{s.kicker}</span><span class="step-no">0{i + 1}</span></div>
+              <div class="story-kicker"><span class="icon-box"><Icon name={s.icon} size={20} /></span><span class="step-no">0{i + 1}</span></div>
               <h3>{s.title}</h3>
               {s.text.map((p) => <p>{p}</p>)}
               <ul class="story-tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
