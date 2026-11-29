@@ -200,15 +200,47 @@ a.card:hover .chev { transform: translateX(2px); }
   background: radial-gradient(circle, rgba(255, 75, 114, 0.28) 0%, rgba(234, 63, 211, 0.12) 35%, transparent 65%);
   filter: blur(10px);
 }
+/* iPhone 15 (zwart): aluminium rand, dunne zwarte schermrand, Dynamic Island en zijknoppen.
+   Alle maten zijn een deel van --w (de breedte), zodat het toestel klopt op elk formaat. */
 .phone {
-  width: min(320px, 100%);
-  padding: 9px; border-radius: 50px;
-  background: linear-gradient(160deg, #2A2B3A, #101119 40%, #1C1D29);
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --w: 320px;
+  --edge: calc(var(--w) * 0.014);   /* aluminium zijkant */
+  --bezel: calc(var(--w) * 0.034);  /* zwarte rand rond het scherm */
+  --radius: calc(var(--w) * 0.175);
+  position: relative;
+  width: var(--w); max-width: 100%;
+  padding: var(--bezel);
+  border: var(--edge) solid transparent;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(#050506, #050506) padding-box,
+    linear-gradient(140deg, #7b7d83 0%, #3a3b40 14%, #2a2b2f 38%, #4b4d52 52%, #26272b 72%, #3d3f44 88%, #85878d 100%) border-box;
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
+.phone .island {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: calc(var(--bezel) + var(--w) * 0.026);
+  width: calc(var(--w) * 0.29); height: calc(var(--w) * 0.085);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 80% 50%, #1d2a44 0 calc(var(--w) * 0.012), #0b0f18 calc(var(--w) * 0.018), transparent calc(var(--w) * 0.02)),
+    #000;
+}
+.phone-btn {
+  position: absolute; width: 4px;
+  background: linear-gradient(90deg, #2a2b2f, #6c6e74 55%, #3a3b40);
+}
+.phone-btn--action, .phone-btn--vol-up, .phone-btn--vol-down { left: calc(-1 * var(--edge) - 3px); border-radius: 3px 0 0 3px; }
+.phone-btn--power { right: calc(-1 * var(--edge) - 3px); border-radius: 0 3px 3px 0; top: 26%; height: 10.5%; }
+.phone-btn--action { top: 15.5%; height: 3.6%; }
+.phone-btn--vol-up { top: 23.5%; height: 6.6%; }
+.phone-btn--vol-down { top: 31.8%; height: 6.6%; }
 .phone-stage .phone { transform: rotate(-3deg); animation: float 7s ease-in-out infinite; }
 @keyframes float { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-10px); } }
-.phone .screen { width: 100%; height: auto; aspect-ratio: 924 / 2000; border-radius: 41px; background: var(--bg); }
+.phone .screen { width: 100%; height: auto; aspect-ratio: 924 / 2000; border-radius: calc(var(--radius) - var(--edge) - var(--bezel)); background: var(--bg); }
 
 /* Verhaal: een avondje uit, met per stap een screenshot */
 .story-head { margin-inline: auto; text-align: center; }
@@ -216,7 +248,7 @@ a.card:hover .chev { transform: translateX(2px); }
 .story-row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(32px, 6vw, 88px); }
 .story-row:nth-child(even) .story-media { order: 2; }
 .story-media { position: relative; display: grid; place-items: center; }
-.story-media .phone { width: min(300px, 100%); }
+.story-media .phone { --w: 300px; }
 .story-row:nth-child(odd) .story-media .phone { transform: rotate(-2.5deg); }
 .story-row:nth-child(even) .story-media .phone { transform: rotate(2.5deg); }
 .story-media::before { background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, transparent) 0%, color-mix(in srgb, var(--c) 10%, transparent) 35%, transparent 65%); }
@@ -439,8 +471,8 @@ a.card:hover .chev { transform: translateX(2px); }
   body { font-size: 16px; }
   .grid-4, .grid-2, .facts { grid-template-columns: 1fr; }
   .hero-actions .button { width: 100%; }
-  .phone-stage .phone { width: min(270px, 78vw); }
-  .story-media .phone { width: min(260px, 74vw); }
+  .phone-stage .phone { --w: min(270px, 78vw); }
+  .story-media .phone { --w: min(260px, 74vw); }
   .doc table, .doc thead, .doc tbody, .doc tr, .doc th, .doc td { display: block; width: 100%; }
   .doc thead { display: none; }
   .doc tr + tr { border-top: 1px solid var(--line); }

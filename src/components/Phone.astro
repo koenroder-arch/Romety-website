@@ -1,0 +1,28 @@
+---
+// iPhone 15 (zwart) als omhulsel voor een screenshot uit de app.
+// Formaat via de CSS-variabele --w op .phone; alle maten schalen daarmee mee.
+interface Props {
+  src: string;
+  alt: string;
+  /** true voor de screenshot bovenaan de pagina (direct laden) */
+  eager?: boolean;
+}
+const { src, alt, eager = false } = Astro.props;
+---
+<div class="phone">
+  <span class="phone-btn phone-btn--action" aria-hidden="true"></span>
+  <span class="phone-btn phone-btn--vol-up" aria-hidden="true"></span>
+  <span class="phone-btn phone-btn--vol-down" aria-hidden="true"></span>
+  <span class="phone-btn phone-btn--power" aria-hidden="true"></span>
+  <img
+    class="screen"
+    src={src}
+    width="924"
+    height="2000"
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  >
+  <span class="island" aria-hidden="true"></span>
+</div>
