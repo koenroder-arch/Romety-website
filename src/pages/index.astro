@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
 
 // Echte screenshots uit de app (public/screens/), met het verhaal van een avondje uit.
 const story: { img: string; alt: string; color: string; icon: IconName; kicker: string; title: string; text: string[]; tags: string[] }[] = [
@@ -67,6 +68,7 @@ const info: { href: string; icon: IconName; color: string; title: string; text: 
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
+        <Logo id="hero" class="hero-logo" />
         <h1>Vind je match <span class="grad-text">vanavond</span></h1>
         <p class="hero-lead">Laat zien waar je uitgaat, zie wie er ook is en match met mensen op dezelfde plek. Van check-in tot eerste gesprek, in één app.</p>
         <div class="hero-actions">
