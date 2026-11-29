@@ -1,6 +1,6 @@
 # Algemene Voorwaarden Romety
 
-*Versie 1.0 – laatst bijgewerkt: [DATUM]*
+*Versie 1.0 – laatst bijgewerkt: 29 november 2026*
 
 ## 1. Wie zijn wij
 
@@ -8,7 +8,6 @@ Romety is een app waarmee je laat zien waar je uitgaat, ziet wie daar ook is en 
 
 - Naam: Romety
 - Vestiging: Utrecht, Nederland
-- KvK-nummer: [KVK-NUMMER]
 - E-mail: support@romety.com
 - Website: https://romety.eu
 

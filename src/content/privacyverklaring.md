@@ -1,6 +1,6 @@
 # Privacyverklaring Romety
 
-*Versie 1.0 – laatst bijgewerkt: [DATUM]*
+*Versie 1.0 – laatst bijgewerkt: 29 november 2026*
 
 In deze privacyverklaring lees je welke persoonsgegevens de Romety-app verwerkt, waarom, hoe lang we ze bewaren en welke rechten je hebt.
 
@@ -8,7 +8,6 @@ In deze privacyverklaring lees je welke persoonsgegevens de Romety-app verwerkt,
 
 - Naam: Romety
 - Vestiging: Utrecht, Nederland
-- KvK-nummer: [KVK-NUMMER]
 - E-mail: support@romety.com
 - Website: https://romety.eu
 - Functionaris voor Gegevensbescherming (FG): niet aangesteld, omdat dit wettelijk niet verplicht is voor Romety.
@@ -97,7 +96,7 @@ Romety laat je profielen zien op basis van je voorkeuren (zoals leeftijd, lengte
 ## 9. Wie je gegevens ontvangen
 
 - **Andere gebruikers** zien je profiel, de uitgaansgelegenheid waar je bent en wat je met hen deelt.
-- **Supabase** host de database, het inloggen en de opslag van foto's en video's. Supabase is onze verwerker. De servers staan in [REGIO, bijvoorbeeld de EU].
+- **Supabase** host de database, het inloggen en de opslag van foto's en video's. Supabase is onze verwerker. De servers staan in de EU, in Dublin (Ierland).
 - **OpenStreetMap (Nominatim)** ontvangt de zoektermen voor plaatsen op de kaart. Als je "Huidige locatie" gebruikt, ontvangt OpenStreetMap ook de coördinaten van je telefoon. De kaarttegels worden geladen van de servers van OpenStreetMap, die daarbij je IP-adres zien.
 - **Google Play** levert de app. Google verwerkt gegevens volgens zijn eigen privacybeleid.
 - **Politie of andere bevoegde instanties** krijgen gegevens alleen als de wet ons daartoe verplicht.
